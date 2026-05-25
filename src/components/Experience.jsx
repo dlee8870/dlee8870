@@ -4,78 +4,37 @@ import CONFIG from "../data/config";
 
 export default function Experience() {
   return (
-    <section id="experience" style={{ padding: "5rem 2rem", maxWidth: "900px", margin: "0 auto" }}>
+    <section id="experience" style={{ padding: "5rem 3rem", maxWidth: "1200px", margin: "0 auto" }}>
       <FadeIn>
-        <div className="section-heading">
-          <Briefcase size={14} /> Experience
-        </div>
+        <span className="section-label"><Briefcase size={12} /> Experience</span>
       </FadeIn>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+      <div className="experience-list" style={{ marginTop: "1.25rem" }}>
         {CONFIG.experience.map((exp, i) => (
-          <FadeIn key={exp.company} delay={0.12 * i}>
-            <div className="exp-card">
-              <div className="exp-header" style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "flex-start",
-                flexWrap: "wrap",
-                gap: "0.5rem",
-              }}>
-                <div>
-                  <h3 style={{ fontSize: "1.05rem", fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text-primary)" }}>
-                    {exp.role}
-                  </h3>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", marginTop: "0.15rem" }}>
-                    {exp.company}
-                  </p>
-                </div>
-                <div style={{ textAlign: "right" }}>
-                  <p style={{ fontSize: "0.78rem", color: "var(--text-dim)", fontFamily: "'JetBrains Mono', monospace" }}>
-                    {exp.date}
-                  </p>
-                  <p style={{ fontSize: "0.72rem", color: "var(--text-dim)", marginTop: "0.1rem" }}>
-                    {exp.location}
-                  </p>
-                </div>
+          <FadeIn key={exp.company} delay={0.1 * i}>
+            <article className="experience-entry">
+              <div className="experience-meta">
+                <p className="experience-date">{exp.date}</p>
+                <p className="experience-location">{exp.location}</p>
               </div>
 
-              <ul style={{
-                marginTop: "1rem",
-                paddingLeft: 0,
-                listStyle: "none",
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.55rem",
-              }}>
-                {exp.bullets.map((b, j) => (
-                  <li key={j} style={{
-                    fontSize: "0.85rem",
-                    color: "var(--text-secondary)",
-                    lineHeight: 1.75,
-                    fontWeight: 300,
-                    paddingLeft: "1.1rem",
-                    position: "relative",
-                  }}>
-                    <span style={{
-                      position: "absolute",
-                      left: 0,
-                      color: "var(--text-dim)",
-                      fontFamily: "'JetBrains Mono', monospace",
-                    }}>›</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
+              <div className="experience-main">
+                <h3 className="experience-role">{exp.role}</h3>
+                <p className="experience-company">{exp.company}</p>
 
-              {exp.tech && (
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem", marginTop: "1rem" }}>
-                  {exp.tech.map((t) => (
-                    <span key={t} className="tech-pill">{t}</span>
+                <ul className="experience-bullets">
+                  {exp.bullets.map((bullet, j) => (
+                    <li key={j}>{bullet}</li>
                   ))}
-                </div>
-              )}
-            </div>
+                </ul>
+
+                {exp.tech?.length > 0 && (
+                  <p className="experience-tech">
+                    <span>Tech:</span> {exp.tech.join(" | ")}
+                  </p>
+                )}
+              </div>
+            </article>
           </FadeIn>
         ))}
       </div>

@@ -14,25 +14,18 @@ export default function App() {
   return (
     <div
       data-theme={theme}
-      className="main-container"
       style={{
         background: "var(--bg-primary)",
         color: "var(--text-primary)",
         minHeight: "100vh",
-        position: "relative",
         transition: "background-color 0.4s ease, color 0.4s ease",
       }}
     >
-      <div className="dot-grid-bg" />
       <Nav theme={theme} toggleTheme={toggleTheme} />
       <Hero />
-      <hr className="section-divider" />
       <About />
-      <hr className="section-divider" />
       <Projects />
-      <hr className="section-divider" />
       <Experience />
-      <hr className="section-divider" />
       <Contact />
       <Footer />
     </div>
