@@ -10,9 +10,9 @@ const CONFIG = {
   resumeLink: "/Resume.pdf",
   photo: null,
 
-  about: `I'm a Computer Science student at the University of Toronto with a passion for building full-stack applications and applying machine learning to real-world problems. From designing scalable cloud architectures to developing ML-driven optimization pipelines, I love working across the entire stack.`,
+  about: `I specialize in developing data-driven solutions and scalable applications using tools and technologies like Python, JavaScript, and PyTorch. My experience includes building full-stack web applications, optimizing algorithms, and applying machine learning techniques to solve complex problems.`,
 
-  personal: `Outside of code, you'll find me at the gym, exploring Toronto's food scene, or playing competitive video games. I'm a firm believer that the best engineers are curious about everything — not just technology.`,
+  personal: `Outside of work, I enjoy playing games, golfing, and going to the gym.`,
 
   education: {
     school: "University of Toronto",
@@ -57,6 +57,16 @@ const CONFIG = {
 
   projects: [
     {
+      name: "Pulse",
+      icon: "P",
+      tech: ["React", "FastAPI", "Spring Boot", "PostgreSQL", "Redis", "Docker"],
+      description: "A community intelligence platform for live-service games that ingests Reddit feedback, scores sentiment with a pre-trained RoBERTa model plus gaming-specific corrections, and classifies posts by category. It clusters repeated complaints into severity-ranked issues that teams can review in a React dashboard backed by microservices, PostgreSQL, and Redis.",
+      github: "https://pulse-community.vercel.app",
+      screenshot: null,
+      gradient: "linear-gradient(135deg, #0f766e, #0369a1)",
+      date: "Apr 2026",
+    },
+    {
       name: "Personal Portfolio",
       icon: "🌐",
       tech: ["React", "Tailwind CSS", "Framer Motion"],
@@ -100,3 +110,4 @@ const CONFIG = {
 };
 
 export default CONFIG;
+
