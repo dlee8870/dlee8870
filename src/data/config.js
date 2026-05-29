@@ -32,7 +32,7 @@ const CONFIG = {
     {
       role: "Software Engineering Intern",
       company: "Ventus Analytique Inc.",
-      date: "May 2025 – Present",
+      date: "May 2025 – May 2026",
       location: "Toronto, ON",
       tech: ["Azure", "ASP.NET", "React", "Python", "C#"],
       bullets: [
