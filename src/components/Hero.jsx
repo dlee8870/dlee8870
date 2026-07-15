@@ -6,9 +6,10 @@ import CONFIG from "../data/config";
 function TypingTerminal() {
   const lines = [
     "const daniel = {",
-    '  role: "Full-Stack Dev",',
-    '  school: "UofT CS",',
-    '  focus: ["React", "ML", "Cloud"],',
+    '  school: "UofT Computer Science",',
+    '  seeking: "Software Engineering roles",',
+    '  languages: ["Python", "TypeScript", "Java"],',
+    '  tools: [".NET 8", "FastAPI", "React"],',
     "};",
   ];
 
@@ -67,15 +68,6 @@ export default function Hero() {
     <section id="hero" className="hero-section">
       <div className="hero-layout">
         <div style={{ flex: 1 }}>
-          <FadeIn>
-            <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", marginBottom: "1.5rem" }}>
-              <div className="status-dot" />
-              <span style={{ fontSize: "0.82rem", color: "var(--accent)", fontWeight: 500 }}>
-                Open to opportunities
-              </span>
-            </div>
-          </FadeIn>
-
           <FadeIn delay={0.1}>
             <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "1.25rem" }}>
               <div style={{
@@ -119,18 +111,6 @@ export default function Hero() {
                 </p>
               </div>
             </div>
-          </FadeIn>
-
-          <FadeIn delay={0.15}>
-            <p style={{
-              fontSize: "0.95rem",
-              color: "var(--text-dim)",
-              fontWeight: 400,
-              marginBottom: "2rem",
-              letterSpacing: "0.01em",
-            }}>
-              {CONFIG.subtitle}
-            </p>
           </FadeIn>
 
           <FadeIn delay={0.2}>

@@ -3,6 +3,10 @@ import FadeIn from "./FadeIn";
 import CONFIG from "../data/config";
 
 function BrowserMockup({ project }) {
+  const displayUrl = project.live
+    ? project.live.replace(/^https?:\/\//, "").replace(/\/$/, "")
+    : `${project.name.toLowerCase().replace(/\s+/g, "-")}.dev`;
+
   return (
     <div className="project-mockup">
       <div className="project-mockup-bar">
@@ -15,7 +19,7 @@ function BrowserMockup({ project }) {
           color: "var(--text-dim)",
           fontFamily: "'JetBrains Mono', monospace",
         }}>
-          {project.name.toLowerCase().replace(/\s+/g, "-")}.dev
+          {displayUrl}
         </span>
       </div>
       <div className="project-mockup-screen" style={{ background: project.gradient }}>
@@ -61,27 +65,32 @@ export default function Projects() {
                   }}>
                     {project.name}
                   </h3>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      color: "var(--text-dim)",
-                      transition: "color 0.2s",
-                      textDecoration: "none",
-                      flexShrink: 0,
-                      marginLeft: "0.75rem",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "0.35rem",
-                      fontSize: "0.75rem",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = "var(--accent)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-dim)")}
-                  >
-                    <Github size={14} />
-                    <ExternalLink size={12} />
-                  </a>
+                  <div style={{ display: "flex", gap: "0.5rem", marginLeft: "0.75rem", flexShrink: 0 }}>
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`View ${project.name} source code on GitHub`}
+                        title="Source code"
+                        className="project-link"
+                      >
+                        <Github size={15} />
+                      </a>
+                    )}
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open the live ${project.name} project`}
+                        title="Live project"
+                        className="project-link"
+                      >
+                        <ExternalLink size={15} />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <p style={{
@@ -93,18 +102,22 @@ export default function Projects() {
                   {project.date}
                 </p>
 
-                <p style={{
-                  fontSize: "0.88rem",
-                  color: "var(--text-secondary)",
-                  lineHeight: 1.7,
-                  marginBottom: "1.25rem",
-                  flex: 1,
-                  fontWeight: 300,
-                }}>
+                <p className="project-description">
                   {project.description}
                 </p>
 
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.3rem" }}>
+                {project.highlights?.length > 0 && (
+                  <div className="project-highlights">
+                    <p className="project-highlights-label">Key details</p>
+                    <ul>
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div className="project-tech-list">
                   {project.tech.map((t) => (
                     <span key={t} className="tech-pill">{t}</span>
                   ))}

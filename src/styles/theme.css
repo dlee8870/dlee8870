@@ -39,7 +39,6 @@ body {
   --accent-border: rgba(20, 184, 166, 0.2);
   --accent-text: #ffffff;
   --divider: #e4e4e7;
-  --status-glow: rgba(20, 184, 166, 0.2);
   --mockup-bar: #f4f4f5;
   --about-photo-bg: linear-gradient(135deg, #0d9488, #06b6d4);
 }
@@ -67,7 +66,6 @@ body {
   --accent-border: rgba(20, 184, 166, 0.25);
   --accent-text: #18181b;
   --divider: #3f3f46;
-  --status-glow: rgba(20, 184, 166, 0.25);
   --mockup-bar: #3f3f46;
   --about-photo-bg: linear-gradient(135deg, #0d9488, #06b6d4);
 }
@@ -292,6 +290,73 @@ nav a.nav-link:hover {
   flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+.project-description {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.project-highlights {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.project-highlights-label {
+  color: var(--text-dim);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.55rem;
+  text-transform: uppercase;
+}
+
+.project-highlights ul {
+  display: grid;
+  gap: 0.42rem;
+  list-style: none;
+}
+
+.project-highlights li {
+  align-items: start;
+  color: var(--text-secondary);
+  display: grid;
+  font-size: 0.78rem;
+  grid-template-columns: 8px 1fr;
+  line-height: 1.5;
+}
+
+.project-highlights li::before {
+  background: var(--accent);
+  border-radius: 50%;
+  content: "";
+  height: 4px;
+  margin-top: 0.42rem;
+  width: 4px;
+}
+
+.project-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: auto;
+}
+
+.project-link {
+  color: var(--text-dim);
+  display: flex;
+  text-decoration: none;
+}
+
+.project-link:hover {
+  color: var(--accent);
 }
 
 .tech-pill {
@@ -575,19 +640,6 @@ nav a.nav-link:hover {
 }
 
 .scroll-indicator { animation: float 2.5s ease-in-out infinite; }
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--status-glow); }
-  50% { opacity: 0.8; box-shadow: 0 0 0 6px transparent; }
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
 
 /* smooth transitions */
 *, *::before, *::after {
